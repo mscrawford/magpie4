@@ -61,6 +61,22 @@ test_that("reportEmissions legacy yearly integrates to the cumulative series", {
 })
 
 
+test_that("reportEmissions splits the residual by land type", {
+  run_only_if_full_tests_requested()
+  gdx <- fullDataGdxPath("magpie-default")
+  skip_if_not(file.exists(gdx), "gdx file not available")
+  x <- reportEmissions(gdx)
+  for (v in list(c("Emissions|CO2|Land|Land-use Change|", " (Mt CO2/yr)"),
+                 c("Emissions|CO2|Land|Cumulative|Land-use Change|", " (Gt CO2)"))) {
+    children <- x[, , paste0(v[1], "Residual|++|", c("Pasture", "Cropland", "Other"), v[2])]
+    total    <- x[, , paste0(v[1], "+|Residual", v[2])]
+    expect_lt(max(abs(dimSums(children, dim = 3) - total), na.rm = TRUE), 1e-6)
+    # all land types other than pasture and cropland have categories of their own
+    expect_lt(max(abs(children[, , paste0(v[1], "Residual|++|Other", v[2])]), na.rm = TRUE), 1e-3)
+  }
+})
+
+
 test_that("reportEmissions splits secondary forest and other land regrowth by origin", {
   run_only_if_full_tests_requested()
   gdx <- fullDataGdxPath("magpie-default")

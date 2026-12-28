@@ -104,9 +104,12 @@
 #' Emissions\|CO2\|Land\|Land-use Change\|Legacy clearing\|+\|Storage | Mt CO2/yr | Clearing carbon deferred into the slash/deadwood pool this year (strictly <= 0, a withdrawal from the instantaneous flux). Always reported; zero when legacyEmis=FALSE.
 #' Emissions\|CO2\|Land\|Land-use Change\|Legacy clearing\|+\|Release | Mt CO2/yr | Clearing carbon released from decay of the slash/deadwood pool (strictly >= 0). Always reported; zero when legacyEmis=FALSE.
 #' Emissions\|CO2\|Land\|Land-use Change\|Excl Legacy clearing | Mt CO2/yr | Net CO2 flux from land-use change excluding the legacy-clearing reframe: the raw instantaneous accounting, equal to the legacyEmis=FALSE value of +\|Land-use Change (non-additive memo; only when legacyEmis=TRUE)
-#' Emissions\|CO2\|Land\|Land-use Change\|+\|Residual | Mt CO2/yr | Residual CO2 flux not captured in other categories
+#' Emissions\|CO2\|Land\|Land-use Change\|+\|Residual | Mt CO2/yr | CO2 flux not captured in other categories: mainly vegetation and litter carbon released or stored when pasture and cropland area changes
 #' Emissions\|CO2\|Land\|Land-use Change\|Residual\|+\|Positive | Mt CO2/yr | Positive residual CO2 flux
 #' Emissions\|CO2\|Land\|Land-use Change\|Residual\|+\|Negative | Mt CO2/yr | Negative residual CO2 flux
+#' Emissions\|CO2\|Land\|Land-use Change\|Residual\|++\|Pasture | Mt CO2/yr | Vegetation and litter carbon released (positive) or stored (negative) when pasture area changes
+#' Emissions\|CO2\|Land\|Land-use Change\|Residual\|++\|Cropland | Mt CO2/yr | Vegetation and litter carbon released (positive) or stored (negative) when the area of crops and fallow changes
+#' Emissions\|CO2\|Land\|Land-use Change\|Residual\|++\|Other | Mt CO2/yr | Remaining difference of all other land types, close to zero
 #' Emissions\|CO2\|Land\|++\|Above Ground Carbon | Mt CO2/yr | CO2 flux from above ground carbon pools
 #' Emissions\|CO2\|Land\|++\|Below Ground Carbon | Mt CO2/yr | CO2 flux from below ground carbon pools
 #'
@@ -304,6 +307,11 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
     residual_pos <- residual
     residual_pos[residual_pos <= 0] <- 0
 
+    # Split residual by land type: pasture, and crops with fallow, have no category of their own
+    residualPast  <- dimSums(residual[, , "past"], dim = 3)
+    residualCrop  <- dimSums(residual[, , c("crop_area", "crop_fallow")], dim = 3)
+    residualOther <- dimSums(residual, dim = 3) - residualPast - residualCrop
+
     s32_aff_plantation <- readGDX(gdx, "s32_aff_plantation")
     .splitAff <- function(x) {
       aff <- x[, , "forestry_aff"]
@@ -457,6 +465,9 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
       residual            = residual,
       residual_pos        = residual_pos,
       residual_neg        = residual_neg,
+      residualPast        = residualPast,
+      residualCrop        = residualCrop,
+      residualOther       = residualOther,
       emisWoodNet         = emisWoodNet,
       emisWoodInflow      = emisWoodInflow,
       emisIrInflow        = emisIrInflow,
@@ -705,6 +716,9 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
     setNames(dimSums(residual, dim = 3),          "Emissions|CO2|Land|Land-use Change|+|Residual (Mt CO2/yr)"),
     setNames(dimSums(residual_pos, dim = 3),      "Emissions|CO2|Land|Land-use Change|Residual|+|Positive (Mt CO2/yr)"),
     setNames(dimSums(residual_neg, dim = 3),      "Emissions|CO2|Land|Land-use Change|Residual|+|Negative (Mt CO2/yr)"),
+    setNames(residualPast,                         "Emissions|CO2|Land|Land-use Change|Residual|++|Pasture (Mt CO2/yr)"),
+    setNames(residualCrop,                         "Emissions|CO2|Land|Land-use Change|Residual|++|Cropland (Mt CO2/yr)"),
+    setNames(residualOther,                        "Emissions|CO2|Land|Land-use Change|Residual|++|Other (Mt CO2/yr)"),
 
     # Carbon pools
     setNames(totalPools,                           paste0("Emissions|CO2|Land|++|", getNames(totalPools), " (Mt CO2/yr)")),
@@ -1011,6 +1025,9 @@ reportEmissions <- function(gdx, level = "regglo", storageWood = TRUE, legacyEmi
     setNames(dimSums(residual, dim = 3),          "Emissions|CO2|Land|Cumulative|Land-use Change|+|Residual (Gt CO2)"),
     setNames(dimSums(residual_pos, dim = 3),      "Emissions|CO2|Land|Cumulative|Land-use Change|Residual|+|Positive (Gt CO2)"),
     setNames(dimSums(residual_neg, dim = 3),      "Emissions|CO2|Land|Cumulative|Land-use Change|Residual|+|Negative (Gt CO2)"),
+    setNames(residualPast,                         "Emissions|CO2|Land|Cumulative|Land-use Change|Residual|++|Pasture (Gt CO2)"),
+    setNames(residualCrop,                         "Emissions|CO2|Land|Cumulative|Land-use Change|Residual|++|Cropland (Gt CO2)"),
+    setNames(residualOther,                        "Emissions|CO2|Land|Cumulative|Land-use Change|Residual|++|Other (Gt CO2)"),
 
     # Carbon pools
     setNames(totalPools,                          paste0("Emissions|CO2|Land|Cumulative|++|", getNames(totalPools), " (Gt CO2)")),

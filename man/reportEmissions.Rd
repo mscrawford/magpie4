@@ -111,9 +111,12 @@ S_LAND, NOT this managed-land quantity, so do not benchmark net Land against it.
    Emissions|CO2|Land|Land-use Change|Legacy clearing|+|Storage \tab Mt CO2/yr \tab Clearing carbon deferred into the slash/deadwood pool this year (strictly <= 0, a withdrawal from the instantaneous flux). Always reported; zero when legacyEmis=FALSE. \cr
    Emissions|CO2|Land|Land-use Change|Legacy clearing|+|Release \tab Mt CO2/yr \tab Clearing carbon released from decay of the slash/deadwood pool (strictly >= 0). Always reported; zero when legacyEmis=FALSE. \cr
    Emissions|CO2|Land|Land-use Change|Excl Legacy clearing \tab Mt CO2/yr \tab Net CO2 flux from land-use change excluding the legacy-clearing reframe: the raw instantaneous accounting, equal to the legacyEmis=FALSE value of +|Land-use Change (non-additive memo; only when legacyEmis=TRUE) \cr
-   Emissions|CO2|Land|Land-use Change|+|Residual \tab Mt CO2/yr \tab Residual CO2 flux not captured in other categories \cr
+   Emissions|CO2|Land|Land-use Change|+|Residual \tab Mt CO2/yr \tab CO2 flux not captured in other categories: mainly vegetation and litter carbon released or stored when pasture and cropland area changes \cr
    Emissions|CO2|Land|Land-use Change|Residual|+|Positive \tab Mt CO2/yr \tab Positive residual CO2 flux \cr
    Emissions|CO2|Land|Land-use Change|Residual|+|Negative \tab Mt CO2/yr \tab Negative residual CO2 flux \cr
+   Emissions|CO2|Land|Land-use Change|Residual|++|Pasture \tab Mt CO2/yr \tab Vegetation and litter carbon released (positive) or stored (negative) when pasture area changes \cr
+   Emissions|CO2|Land|Land-use Change|Residual|++|Cropland \tab Mt CO2/yr \tab Vegetation and litter carbon released (positive) or stored (negative) when the area of crops and fallow changes \cr
+   Emissions|CO2|Land|Land-use Change|Residual|++|Other \tab Mt CO2/yr \tab Remaining difference of all other land types, close to zero \cr
    Emissions|CO2|Land|++|Above Ground Carbon \tab Mt CO2/yr \tab CO2 flux from above ground carbon pools \cr
    Emissions|CO2|Land|++|Below Ground Carbon \tab Mt CO2/yr \tab CO2 flux from below ground carbon pools \cr
 }

@@ -138,6 +138,9 @@
 #' Emissions\|CO2\|Land\|Cumulative\|Land-use Change\|+\|Legacy clearing | Gt CO2 | Cumulative legacy clearing correction. Always reported; zero when legacyEmis=FALSE.
 #' Emissions\|CO2\|Land\|Cumulative\|Land-use Change\|Excl Legacy clearing | Gt CO2 | Cumulative net CO2 flux from land-use change excluding the legacy reframe (non-additive memo; only when legacyEmis=TRUE)
 #' Emissions\|CO2\|Land\|Cumulative\|Land-use Change\|+\|Residual | Gt CO2 | Cumulative residual CO2 flux
+#' Emissions\|CO2\|Land\|Cumulative\|Land-use Change\|Residual\|++\|Pasture | Gt CO2 | Cumulative vegetation and litter carbon released (positive) or stored (negative) when pasture area changes
+#' Emissions\|CO2\|Land\|Cumulative\|Land-use Change\|Residual\|++\|Cropland | Gt CO2 | Cumulative vegetation and litter carbon released (positive) or stored (negative) when the area of crops and fallow changes
+#' Emissions\|CO2\|Land\|Cumulative\|Land-use Change\|Residual\|++\|Other | Gt CO2 | Cumulative remaining difference of all other land types, close to zero
 #'
 #' @section N2O emissions variables:
 #' Name | Unit | Meta

@@ -149,6 +149,9 @@ S_LAND, NOT this managed-land quantity, so do not benchmark net Land against it.
    Emissions|CO2|Land|Cumulative|Land-use Change|+|Legacy clearing \tab Gt CO2 \tab Cumulative legacy clearing correction. Always reported; zero when legacyEmis=FALSE. \cr
    Emissions|CO2|Land|Cumulative|Land-use Change|Excl Legacy clearing \tab Gt CO2 \tab Cumulative net CO2 flux from land-use change excluding the legacy reframe (non-additive memo; only when legacyEmis=TRUE) \cr
    Emissions|CO2|Land|Cumulative|Land-use Change|+|Residual \tab Gt CO2 \tab Cumulative residual CO2 flux \cr
+   Emissions|CO2|Land|Cumulative|Land-use Change|Residual|++|Pasture \tab Gt CO2 \tab Cumulative vegetation and litter carbon released (positive) or stored (negative) when pasture area changes \cr
+   Emissions|CO2|Land|Cumulative|Land-use Change|Residual|++|Cropland \tab Gt CO2 \tab Cumulative vegetation and litter carbon released (positive) or stored (negative) when the area of crops and fallow changes \cr
+   Emissions|CO2|Land|Cumulative|Land-use Change|Residual|++|Other \tab Gt CO2 \tab Cumulative remaining difference of all other land types, close to zero \cr
 }
 }
 

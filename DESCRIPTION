@@ -48,7 +48,7 @@ Imports:
     methods,
     memoise,
     mip,
-    mstools (>= 0.12.1),
+    mstools (>= 0.14.1),
     nonparaeff,
     piamutils,
     reshape2,
